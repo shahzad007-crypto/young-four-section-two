@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GE-3 IELTS Listening | UTAS-Ibra</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #f0f4f8; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .card { background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border: 1px solid #e2e8f0; transition: all 0.3s ease; }
+        .card:hover { box-shadow: 0 10px 15px rgba(0,0,0,0.05); }
+        
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border: 10px solid #dc2626;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            color: #dc2626;
+            font-weight: 800;
+            font-size: 40px;
+            text-align: center;
+            flex-direction: column;
+            background: white;
+            box-shadow: 0 0 20px rgba(220, 38, 38, 0.2);
+        }
+
+        .header-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        .header-table td { border: 1px solid #cbd5e1; padding: 12px; font-weight: bold; font-size: 16px; }
+
+        .correct-input { background-color: #d1fae5 !important; border-color: #10b981 !important; color: #065f46; font-weight: bold; border-width: 2px !important; }
+        .wrong-input { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b; font-weight: bold; border-width: 2px !important; }
+        
+        input[type="text"] {
+            border-bottom: 3px solid #cbd5e1;
+            outline: none;
+            padding: 4px 8px;
+            font-weight: bold;
+            color: #1e293b;
+            transition: all 0.3s;
+            background: #fdfdfd;
+        }
+        input[type="text"]:focus { border-color: #059669; background: #fff; }
+        input[type="text"]:disabled { cursor: not-allowed; opacity: 1; }
+
+        .audio-player-container {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 50px;
+            border: 2px solid #059669;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .audio-error-msg {
+            color: #b91c1c;
+            background: #fef2f2;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            display: none;
+            border: 1px solid #fee2e2;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .tf-row { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #edf2f7; padding: 12px 0; }
+        .tf-row:last-child { border-bottom: none; }
+
+        @media print { .no-print { display: none; } }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <div class="max-w-5xl mx-auto space-y-8">
+        
+        <!-- UTAS HEADER -->
+        <div class="card p-6 border-t-8 border-emerald-600">
+            <h1 class="text-center text-2xl font-extrabold uppercase mb-2">PREPARATORY STUDIES CENTER</h1>
+            <h2 class="text-center text-xl font-bold mb-4">General Foundation Program – GE 3</h2>
+            
+            <table class="header-table rounded-lg overflow-hidden">
+                <tr class="bg-emerald-50">
+                    <td width="30%">Learning Objectives:</td>
+                    <td width="20%">GE 3: GLO8</td>
+                    <td>Listening for Specific Information</td>
+                </tr>
+            </table>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
+                <div class="flex items-center gap-2">
+                    <span class="font-bold">Name:</span>
+                    <input type="text" class="flex-grow bg-transparent" id="std-name" autocomplete="off">
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="font-bold">ID:</span>
+                    <input type="text" class="flex-grow bg-transparent" id="std-id" autocomplete="off">
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="font-bold">Group:</span>
+                    <input type="text" class="w-24 bg-transparent" id="std-group" autocomplete="off">
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULT AREA -->
+        <div id="result-area" class="hidden text-center bg-white p-10 rounded-2xl shadow-2xl border-4 border-red-500 animate-bounce">
+            <div class="score-circle">
+                <span class="text-sm uppercase text-gray-500">Marks</span>
+                <span id="final-score">0 / 10</span>
+            </div>
+            <p class="text-2xl font-black text-gray-800 uppercase">Screenshot this for Professor Shahzad</p>
+        </div>
+
+        <!-- SECTION 2 -->
+        <section class="card p-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-6">
+                <div class="mb-4 md:mb-0">
+                    <span class="section-tag bg-blue-100 text-blue-700 font-bold">Section 2</span>
+                    <h3 class="text-2xl font-extrabold text-gray-800 uppercase">Practical Information & Validation</h3>
+                    <p class="text-sm text-gray-500 font-bold italic">Talk: The Stadium Tour & Football History</p>
+                </div>
+                <div class="audio-player-container no-print">
+                    <audio controls onerror="showAudioError(this)">
+                        <source src="track1.wav" type="audio/wav">
+                        Your browser does not support audio.
+                    </audio>
+                    <p class="audio-error-msg font-bold">⚠️ track1.wav not found!</p>
+                </div>
+            </div>
+            
+            <!-- Part 1: Table Completion -->
+            <div class="mb-12">
+                <h4 class="text-lg font-black text-blue-700 uppercase mb-4 border-b-2 border-blue-100 pb-2">Part 1: Table Completion</h4>
+                <p class="italic text-gray-600 mb-6 font-bold">Instruction: Write NO MORE THAN TWO WORDS for each answer. (Incorrect spellings will be marked wrong).</p>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse border border-slate-300">
+                        <thead class="bg-slate-100 text-left">
+                            <tr>
+                                <th class="border border-slate-300 p-4">Stadium Feature</th>
+                                <th class="border border-slate-300 p-4">Important Information</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="border border-slate-300 p-4 font-bold">Players' Tunnel</td>
+                                <td class="border border-slate-300 p-4">
+                                    Parents are warned that this area is (11) <input type="text" id="q11" class="w-48 text-center" autocomplete="off"> and children shouldn't wander off.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-300 p-4 font-bold">Cafe Recommendations</td>
+                                <td class="border border-slate-300 p-4">
+                                    The speaker highly recommends the (12) <input type="text" id="q12" class="w-48 text-center" autocomplete="off"> for children.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-300 p-4 font-bold">Self-Guided Option</td>
+                                <td class="border border-slate-300 p-4">
+                                    (13) <input type="text" id="q13" class="w-48 text-center" autocomplete="off"> can listen to pre-recorded information by collecting headphones from reception.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Part 2: True/False -->
+            <div>
+                <h4 class="text-lg font-black text-emerald-700 uppercase mb-4 border-b-2 border-emerald-100 pb-2">Part 2: True/False Statements</h4>
+                <p class="italic text-gray-600 mb-6 font-bold">Instruction: Do the following sentences agree with the information in the recording? Write TRUE or FALSE.</p>
+                
+                <div class="space-y-2">
+                    <div class="tf-row p-2">
+                        <span class="text-lg font-bold text-gray-700">14. The current stadium was built as part of a three-year project in 1989.</span>
+                        <div class="flex gap-4 font-black">
+                            <label class="cursor-pointer hover:text-blue-600 transition-colors"><input type="radio" name="q14" value="FALSE" class="w-5 h-5"> FALSE</label>
+                            <label class="cursor-pointer hover:text-blue-600 transition-colors"><input type="radio" name="q14" value="TRUE" class="w-5 h-5"> TRUE</label>
+                        </div>
+                    </div>
+                    <div class="tf-row p-2">
+                        <span class="text-lg font-bold text-gray-700">15. The club has only been located on its current site since the 1980s.</span>
+                        <div class="flex gap-4 font-black">
+                            <label class="cursor-pointer hover:text-blue-600 transition-colors"><input type="radio" name="q15" value="FALSE" class="w-5 h-5"> FALSE</label>
+                            <label class="cursor-pointer hover:text-blue-600 transition-colors"><input type="radio" name="q15" value="TRUE" class="w-5 h-5"> TRUE</label>
+                        </div>
+                    </div>
+                    <div class="tf-row p-2">
+                        <span class="text-lg font-bold text-gray-700">16. In 1872 and 1873, many new football clubs were established.</span>
+                        <div class="flex gap-4 font-black">
+                            <label class="cursor-pointer hover:text-blue-600 transition-colors"><input type="radio" name="q16" value="FALSE" class="w-5 h-5"> FALSE</label>
+                            <label class="cursor-pointer hover:text-blue-600 transition-colors"><input type="radio" name="q16" value="TRUE" class="w-5 h-5"> TRUE</label>
+                        </div>
+                    </div>
+                    <div class="tf-row p-2">
+                        <span class="text-lg font-bold text-gray-700">17. Before 1874, teams were already required to swap ends at half-time.</span>
+                        <div class="flex gap-4 font-black">
+                            <label class="cursor-pointer hover:text-blue-600 transition-colors"><input type="radio" name="q17" value="FALSE" class="w-5 h-5"> FALSE</label>
+                            <label class="cursor-pointer hover:text-blue-600 transition-colors"><input type="radio" name="q17" value="TRUE" class="w-5 h-5"> TRUE</label>
+                        </div>
+                    </div>
+                    <div class="tf-row p-2">
+                        <span class="text-lg font-bold text-gray-700">18. In early games, players tried to score by getting the ball between two flag posts.</span>
+                        <div class="flex gap-4 font-black">
+                            <label class="cursor-pointer hover:text-blue-600 transition-colors"><input type="radio" name="q18" value="FALSE" class="w-5 h-5"> FALSE</label>
+                            <label class="cursor-pointer hover:text-blue-600 transition-colors"><input type="radio" name="q18" value="TRUE" class="w-5 h-5"> TRUE</label>
+                        </div>
+                    </div>
+                    <div class="tf-row p-2">
+                        <span class="text-lg font-bold text-gray-700">19. Whistles were first introduced for referees in the year 1878.</span>
+                        <div class="flex gap-4 font-black">
+                            <label class="cursor-pointer hover:text-blue-600 transition-colors"><input type="radio" name="q19" value="FALSE" class="w-5 h-5"> FALSE</label>
+                            <label class="cursor-pointer hover:text-blue-600 transition-colors"><input type="radio" name="q19" value="TRUE" class="w-5 h-5"> TRUE</label>
+                        </div>
+                    </div>
+                    <div class="tf-row p-2">
+                        <span class="text-lg font-bold text-gray-700">20. In 1880, football players were still considered amateurs with other jobs.</span>
+                        <div class="flex gap-4 font-black">
+                            <label class="cursor-pointer hover:text-blue-600 transition-colors"><input type="radio" name="q20" value="FALSE" class="w-5 h-5"> FALSE</label>
+                            <label class="cursor-pointer hover:text-blue-600 transition-colors"><input type="radio" name="q20" value="TRUE" class="w-5 h-5"> TRUE</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUBMIT -->
+        <div class="text-center pb-20 no-print">
+            <button onclick="checkAnswers()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-black py-6 px-20 rounded-full shadow-2xl transition transform active:scale-95 text-2xl uppercase tracking-widest">
+                Submit Results
+            </button>
+        </div>
+
+        <footer class="text-center text-gray-400 font-bold italic border-t pt-10 uppercase text-xs">
+            Created by: Muhammad Shahzad_UTAS_Ibra_GE-3_Sem-2_2025-2026
+        </footer>
+    </div>
+
+    <script>
+        // Answer Key for Section 2 (Questions 11-20)
+        const answers = {
+            q11: ["slippery"],
+            q12: ["fruit smoothies", "smoothies"],
+            q13: ["individual visitors", "individuals"],
+            q14: "FALSE",
+            q15: "FALSE",
+            q16: "TRUE",
+            q17: "FALSE",
+            q18: "TRUE",
+            q19: "TRUE",
+            q20: "TRUE"
+        };
+
+        function showAudioError(el) {
+            el.nextElementSibling.style.display = 'block';
+        }
+
+        function checkAnswers() {
+            const name = document.getElementById('std-name').value.trim();
+            if (!name) {
+                alert("Please enter your name first!");
+                document.getElementById('std-name').focus();
+                return;
+            }
+
+            let score = 0;
+            const total = 10;
+
+            // Check Part 1 (Q11-Q13)
+            for (let i = 11; i <= 13; i++) {
+                const input = document.getElementById('q' + i);
+                const userVal = input.value.trim().toLowerCase();
+                const isCorrect = answers['q' + i].some(ans => userVal === ans.toLowerCase());
+                
+                if (isCorrect && userVal !== "") {
+                    score++;
+                    input.classList.add('correct-input');
+                } else {
+                    input.classList.add('wrong-input');
+                }
+                input.disabled = true;
+            }
+
+            // Check Part 2 (Q14-Q20)
+            for (let i = 14; i <= 20; i++) {
+                const radios = document.getElementsByName('q' + i);
+                let userChoice = "";
+                let selectedRadio = null;
+
+                radios.forEach(r => {
+                    if (r.checked) {
+                        userChoice = r.value;
+                        selectedRadio = r;
+                    }
+                    r.disabled = true;
+                });
+
+                const parentRow = radios[0].closest('.tf-row');
+                if (userChoice === answers['q' + i]) {
+                    score++;
+                    parentRow.style.backgroundColor = '#f0fdf4'; // Light green
+                    parentRow.style.borderColor = '#10b981';
+                } else {
+                    parentRow.style.backgroundColor = '#fef2f2'; // Light red
+                    parentRow.style.borderColor = '#ef4444';
+                }
+            }
+
+            // Show Result
+            document.getElementById('final-score').innerText = `${score} / ${total}`;
+            document.getElementById('result-area').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
